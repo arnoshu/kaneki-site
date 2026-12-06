@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fan Mail | Kaneki Ken</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="Site logo"><span>Kaneki Ken</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Profile</a></li>
+          <li><a href="projects.html">Arcs</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a class="active" href="contact.html">Fan Mail</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="wrap">
+      <h1>Fan Mail</h1>
+      <p>Tell me your favourite Kaneki moment.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap grid-2">
+      <form class="fan" id="fanForm">
+        <label for="fname">Your name</label>
+        <input id="fname" type="text" required>
+        <label for="arc">Favourite arc</label>
+        <select id="arc">
+          <option>Anteiku</option><option>Aogiri Tree</option><option>Owl Suppression</option><option>Haise Sasaki</option><option>One-Eyed King</option>
+        </select>
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="5" required></textarea>
+        <button class="btn" type="submit">Send</button>
+        <p id="thanks" class="notice" hidden></p>
+      </form>
+      <img src="images/lily.svg" alt="Red spider lily" style="border:1px solid var(--line)">
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="student">Student ID: <strong>26224567</strong> · Name: <strong>Shupto Arnob Biswas</strong></span>
+      <span>Fan site made for a class project. Tokyo Ghoul © Sui Ishida / Shueisha.</span>
+    </div>
+  </footer>
+  <script>
+    // This page has no server, so the form only shows a thank-you message.
+    document.getElementById("fanForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = document.getElementById("thanks");
+      t.textContent = "Thanks, " + document.getElementById("fname").value + "! Your vote for " + document.getElementById("arc").value + " was noted.";
+      t.hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>

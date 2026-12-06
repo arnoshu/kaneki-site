@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaneki Ken | The One-Eyed Ghoul</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- NEW CSS added only for the top page (requirement d) -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- Requirement (e): easy-to-see link to the ORIGINAL template page -->
+  <a class="template-link" href="https://freewebsitetemplates.com/preview/space-science/index.html" target="_blank" rel="noopener">
+    ▶ ORIGINAL TEMPLATE I STARTED FROM: "Space Science" — https://freewebsitetemplates.com/preview/space-science/index.html
+  </a>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/logo.svg" alt="Site logo"><span>Kaneki Ken</span></a>
+      <nav>
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="about.html">Profile</a></li>
+          <li><a href="projects.html">Arcs</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Fan Mail</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <div class="hero">
+    <img src="images/hero-city.svg" alt="Tokyo skyline at night under a red moon">
+    <div class="hero-text">
+      <div class="wrap">
+        <div class="sub">Tokyo Ghoul · 金木 研</div>
+        <h1 class="glitch" data-text="KANEKI KEN">KANEKI KEN</h1>
+        <a class="btn" href="about.html">Read his story</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Requirement (c): my own JS function, easy to see right under the hero -->
+  <section>
+    <div class="wrap">
+      <div class="pulse-box">
+        <h2>The 1000 − 7 Counter <span class="jp">JS function</span></h2>
+        <p>In the most famous scene of the series, Kaneki is forced to count down from 1000 by sevens. Try it yourself with any numbers: type a start, a step and your name, and my JavaScript function <code>startCountdown()</code> will run the countdown live.</p>
+        <div class="counter-form">
+          <label>Start number <input id="startNum" type="number" value="1000" min="1"></label>
+          <label>Step <input id="stepNum" type="number" value="7" min="1"></label>
+          <label>Your name <input id="yourName" type="text" placeholder="Kaneki"></label>
+          <button id="countBtn" class="btn" type="button">Start counting</button>
+        </div>
+        <div id="ticker" class="ticker" aria-live="polite">Press "Start counting"…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- featured -->
+  <section>
+    <div class="wrap">
+      <h2>Featured Arcs <span class="jp">物語</span></h2>
+      <div class="grid-4">
+        <a class="card hover-ghoul" href="projects.html">
+          <img src="images/coffee.svg" alt="Cup of coffee">
+          <div class="card-body"><h3>Anteiku</h3><p>A quiet café where ghouls teach him how to live.</p></div>
+        </a>
+        <a class="card hover-ghoul" href="projects.html">
+          <img src="images/tendrils.svg" alt="Red tendrils">
+          <div class="card-body"><h3>Aogiri Tree</h3><p>Captured, broken, and changed forever.</p></div>
+        </a>
+        <a class="card hover-ghoul" href="projects.html">
+          <img src="images/book.svg" alt="Open book with red bookmark">
+          <div class="card-body"><h3>Haise Sasaki</h3><p>A man with no memories, working for the other side.</p></div>
+        </a>
+        <a class="card hover-ghoul" href="projects.html">
+          <img src="images/chess.svg" alt="White chess king">
+          <div class="card-body"><h3>One-Eyed King</h3><p>The bridge between humans and ghouls.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- who is he -->
+  <section>
+    <div class="wrap">
+      <h2>Who is he? <span class="jp">半喰種</span></h2>
+      <p class="lead">Ken Kaneki is a shy literature student who loves reading mystery novels. After one terrible date and a hospital surgery he never agreed to, he wakes up as a half-ghoul: he can no longer eat human food and has to survive in a world he was always afraid of. His story is about holding on to who you are when everything around you tries to change you.</p>
+      <a class="btn" href="about.html">See his profile</a>
+    </div>
+  </section>
+
+  <!-- Requirement (d): show clearly what CSS I added -->
+  <section>
+    <div class="wrap">
+      <h2>CSS I added on this page <span class="jp">新しいCSS</span></h2>
+      <p>All of these rules are new and live in <code>css/custom.css</code>, which is loaded only on this top page.</p>
+      <div class="css-showcase">
+        <div class="item"><b>1 · Glitch title</b><p>The big "KANEKI KEN" title flickers and splits into red and blue copies.</p><code>.glitch::before / ::after + @keyframes</code></div>
+        <div class="item"><b>2 · Ghoul hover</b><p>Hover over a Featured Arc card: it lifts, glows red and the picture turns red.</p><code>.card.hover-ghoul:hover</code></div>
+        <div class="item"><b>3 · Pulsing box</b><p>The red border around the JS counter pulses like a heartbeat.</p><code>.pulse-box + @keyframes pulse</code></div>
+        <div class="item"><b>4 · Red selection &amp; scrollbar</b><p>Highlight any text on this page or look at the scrollbar.</p><code>::selection, ::-webkit-scrollbar</code></div>
+        <div class="item"><b>5 · Striped template banner</b><p>The red striped bar at the very top linking to the original template.</p><code>.template-link</code></div>
+        <div class="item"><b>6 · Welcome pop-up style</b><p>The dark overlay and red box you saw when the page opened.</p><code>.welcome-overlay, .welcome-box</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- latest journal -->
+  <section>
+    <div class="wrap">
+      <h2>Latest from the Journal</h2>
+      <div class="grid-2">
+        <a class="card" href="blog.html">
+          <img src="images/lily.svg" alt="Red spider lily">
+          <div class="card-body"><span class="date">Journal · Symbol</span><h3>Why the red spider lily?</h3><p>The flower that keeps showing up in the sequel.</p></div>
+        </a>
+        <a class="card" href="blog.html">
+          <img src="images/coffee.svg" alt="Cup of coffee">
+          <div class="card-body"><span class="date">Journal · Places</span><h3>Coffee is the only thing he can still drink</h3><p>Why the café matters so much in his story.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirement (b): ID and name in the footer -->
+  <footer>
+    <div class="wrap">
+      <span class="student">Student ID: <strong>26224567</strong> · Name: <strong>Shupto Arnob Biswas</strong></span>
+      <span>Fan site made for a class project. Tokyo Ghoul © Sui Ishida / Shueisha.</span>
+    </div>
+  </footer>
+
+  <script src="js/countdown.js"></script>
+  <script src="js/welcome.js"></script>
+</body>
+</html>

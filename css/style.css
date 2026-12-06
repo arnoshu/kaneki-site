@@ -1,0 +1,127 @@
+/* =========================================================
+   style.css — base layout for every page
+   Layout follows the "Space Science" template from
+   freewebsitetemplates.com (header + nav, hero, featured
+   grid, text block, blog cards, footer), re-styled for a
+   Tokyo Ghoul / Kaneki Ken fan site.
+   ========================================================= */
+
+:root {
+  --ink: #0a0a0b;
+  --panel: #141416;
+  --line: #2a2a2e;
+  --paper: #e8e3dc;
+  --muted: #9b958e;
+  --blood: #c8102e;
+  --blood-bright: #ff2a3d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Noto Sans JP", "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--blood-bright); }
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 2px;
+  font-weight: 400;
+  margin: 0 0 .4em;
+}
+h2 { font-size: 2.4rem; }
+h2 .jp { color: var(--blood); font-size: 1.2rem; margin-left: 10px; font-family: "Noto Sans JP", sans-serif; letter-spacing: 0; }
+
+.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
+
+/* ---------- header / nav ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10,10,11,.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--paper); }
+.brand img { width: 40px; height: 40px; }
+.brand span { font-family: "Bebas Neue", Impact, sans-serif; font-size: 1.6rem; letter-spacing: 3px; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+nav a {
+  display: block; padding: 6px 12px;
+  color: var(--paper); text-decoration: none;
+  text-transform: uppercase; font-size: .85rem; letter-spacing: 2px;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover, nav a.active { border-bottom-color: var(--blood); color: #fff; }
+
+/* ---------- page banner (inner pages) ---------- */
+.page-banner {
+  padding: 70px 0 40px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #1a0a0c, var(--ink));
+}
+.page-banner h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1; }
+.page-banner p { color: var(--muted); max-width: 640px; margin: 0; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero img { width: 100%; height: 460px; object-fit: cover; }
+.hero .hero-text { position: absolute; left: 0; right: 0; bottom: 40px; }
+.hero h1 { font-size: clamp(3.2rem, 10vw, 7rem); line-height: .9; margin: 0; }
+.hero .sub { font-size: 1.1rem; color: var(--paper); letter-spacing: 6px; text-transform: uppercase; }
+.btn {
+  display: inline-block; margin-top: 14px;
+  padding: 10px 22px; border: 1px solid var(--blood);
+  color: var(--paper); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: .85rem;
+  background: rgba(200,16,46,.15);
+}
+.btn:hover { background: var(--blood); }
+
+/* ---------- sections ---------- */
+section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+.lead { font-size: 1.1rem; max-width: 760px; }
+
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+.card { background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--paper); display: block; }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card .card-body { padding: 14px 16px 18px; }
+.card h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.date { color: var(--blood-bright); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; }
+
+/* profile table on About page */
+.facts { width: 100%; border-collapse: collapse; }
+.facts th, .facts td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.facts th { width: 34%; color: var(--blood-bright); font-weight: 400; text-transform: uppercase; letter-spacing: 1px; font-size: .85rem; }
+
+/* timeline on Arcs page */
+.arc { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px dashed var(--line); }
+.arc:last-child { border-bottom: 0; }
+.arc img { border: 1px solid var(--line); }
+.arc .num { font-family: "Bebas Neue", Impact, sans-serif; color: var(--blood); font-size: 1.2rem; letter-spacing: 3px; }
+@media (max-width: 640px) { .arc { grid-template-columns: 1fr; } }
+
+/* contact form */
+form.fan { display: grid; gap: 12px; max-width: 560px; }
+form.fan label { font-size: .85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+form.fan input, form.fan textarea, form.fan select {
+  width: 100%; padding: 10px 12px; background: var(--panel); color: var(--paper);
+  border: 1px solid var(--line); font: inherit;
+}
+form.fan input:focus, form.fan textarea:focus, form.fan select:focus { outline: 2px solid var(--blood); border-color: var(--blood); }
+form.fan button { justify-self: start; cursor: pointer; font: inherit; }
+.notice { padding: 14px 16px; border-left: 3px solid var(--blood); background: var(--panel); }
+
+/* ---------- footer (every page) ---------- */
+footer { padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .student { color: var(--paper); }
+footer .student strong { color: var(--blood-bright); font-weight: 400; }
